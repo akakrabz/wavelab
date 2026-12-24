@@ -1,0 +1,10 @@
+[package]
+name = "lab-ui"
+description = "Shared plots, formatting and animation clock"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+egui.workspace = true
+num-complex.workspace = true

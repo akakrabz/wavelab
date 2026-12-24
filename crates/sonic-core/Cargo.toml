@@ -1,0 +1,9 @@
+[package]
+name = "sonic-core"
+description = "Ultrasonic arrays: media, drive laws, fields"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+num-complex.workspace = true

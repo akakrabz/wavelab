@@ -1,0 +1,26 @@
+[package]
+name = "wavelab"
+description = "Fields-and-waves learning lab"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+eframe.workspace = true
+egui.workspace = true
+rf-core.workspace = true
+smith-chart.workspace = true
+lab-ui.workspace = true
+wave-sim.workspace = true
+tline-viz.workspace = true
+antenna-sim.workspace = true
+field3d.workspace = true
+sonic-core.workspace = true
+ultrasound.workspace = true
+log = "0.4"
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+png = "0.18"
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+wasm-bindgen-futures = "0.4"

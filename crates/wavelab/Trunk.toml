@@ -1,0 +1,12 @@
+[build]
+target = "index.html"
+dist = "dist"
+filehash = true
+locked = true
+
+[tools]
+# wasm-bindgen's version comes from Cargo.lock
+wasm_opt = "version_132"
+
+[serve]
+port = 8080

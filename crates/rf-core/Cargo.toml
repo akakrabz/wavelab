@@ -1,0 +1,9 @@
+[package]
+name = "rf-core"
+description = "Transmission-line and Smith-chart math, no GUI"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+num-complex.workspace = true

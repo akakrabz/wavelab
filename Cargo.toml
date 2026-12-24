@@ -1,0 +1,71 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/rf-core",
+    "crates/lab-ui",
+    "crates/smith-chart",
+    "crates/wave-sim",
+    "crates/tline-viz",
+    "crates/antenna-sim",
+    "crates/field3d",
+    "crates/sonic-core",
+    "crates/ultrasound",
+    "crates/wavelab",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+
+[workspace.dependencies]
+num-complex = "0.4"
+egui = { version = "0.37", features = ["monochrome_emoji_fonts"] }
+eframe = { version = "0.37", default-features = false, features = ["default_fonts", "glow", "x11", "wayland"] }
+rf-core = { path = "crates/rf-core" }
+lab-ui = { path = "crates/lab-ui" }
+smith-chart = { path = "crates/smith-chart" }
+wave-sim = { path = "crates/wave-sim" }
+tline-viz = { path = "crates/tline-viz" }
+antenna-sim = { path = "crates/antenna-sim" }
+field3d = { path = "crates/field3d" }
+sonic-core = { path = "crates/sonic-core" }
+ultrasound = { path = "crates/ultrasound" }
+
+[profile.dev]
+opt-level = 1
+debug = "line-tables-only"
+
+[profile.dev.package."*"]
+opt-level = 2
+debug = false
+
+# hot numeric loops vectorise only here
+[profile.dev.package.sonic-core]
+opt-level = 3
+
+[profile.dev.package.ultrasound]
+opt-level = 3
+
+[profile.dev.package.lab-ui]
+opt-level = 2
+
+[profile.dev.package.field3d]
+opt-level = 2
+
+[profile.dev.package.rf-core]
+opt-level = 3
+
+[profile.release]
+opt-level = 2
+strip = true
+
+# web bundle: `cargo build --profile web`
+[profile.web]
+inherits = "release"
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+# keep `target_features` for wasm-bindgen
+strip = "debuginfo"

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#1b1b1b" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f8f8f8" media="(prefers-color-scheme: light)">
+  <meta name="description" content="Waves lab: Smith chart, transmission lines, media, antennas, fields, ultrasound.">
+  <title>Wavelab</title>
+  <link rel="icon" href="data:,">
+  <base data-trunk-public-url>
+  <link data-trunk rel="rust" data-bin="wavelab" data-cargo-profile-release="web" data-wasm-opt="2">
+  <style>
+    html, body { margin: 0; height: 100%; overflow: hidden; overscroll-behavior: none;
+                 background: #1b1b1b; color: #ddd; font: 16px/1.5 system-ui, sans-serif; }
+    canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block;
+             touch-action: none; outline: none; }
+    #notice { position: fixed; inset: 0; display: grid; place-content: center; padding: 1.5rem;
+              white-space: pre-wrap; overflow-wrap: anywhere; background: inherit; }
+    #notice:empty { display: none; }
+    @media (prefers-color-scheme: light) { html, body { background: #f8f8f8; color: #222; } }
+  </style>
+  <script>
+    // download or start failure: say so
+    for (const kind of ["error", "unhandledrejection"]) addEventListener(kind, (e) => {
+      const box = document.getElementById("notice");
+      if (box && box.textContent === box.dataset.loading)
+        box.textContent = `Wavelab could not load: ${e.reason ?? e.message ?? "network error"}`;
+    });
+  </script>
+</head>
+<body>
+  <canvas id="wavelab_canvas"></canvas>
+  <div id="notice" role="status" data-loading="Loading Wavelab…">Loading Wavelab…</div>
+  <noscript>Wavelab needs JavaScript, WebAssembly and WebGL.</noscript>
+</body>
+</html>
